@@ -274,5 +274,12 @@ document.addEventListener("keydown",function(e){
 });
 buildList();render();
 </script>
-</body>
+<script>
+(function(){var K='finquiz-progress-v1';
+function save(){try{var s={t:Date.now(),html:document.body.innerHTML};localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+window.addEventListener('load',function(){try{var s=JSON.parse(localStorage.getItem(K)||'null');
+if(s&&s.html&&confirm('恢复上次做题进度？')){document.body.innerHTML=s.html;}}catch(e){}
+setInterval(save,3000);document.addEventListener('click',function(){setTimeout(save,300)},true);});
+})();
+</script></body>
 </html>
