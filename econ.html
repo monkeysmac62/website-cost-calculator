@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>计量经济学选择题题库</title>
-<style>*{box-sizing:border-box}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;min-height:100vh;color:#222;background:#7ec8f7;background-image:radial-gradient(ellipse 90px 34px at 15% 8%,#fff 60%,transparent 61%),radial-gradient(ellipse 120px 40px at 85% 15%,#fff 60%,transparent 61%),radial-gradient(ellipse 100px 36px at 70% 85%,#ffffffcc 60%,transparent 61%),radial-gradient(ellipse 80px 30px at 10% 70%,#ffffffb3 60%,transparent 61%)}
+<style>*{box-sizing:border-box}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;min-height:100vh;color:#222;background:#7ec8f7;background-image:radial-gradient(ellipse 120px 40px at 85% 15%,#fff 60%,transparent 61%),radial-gradient(ellipse 100px 36px at 70% 85%,#ffffffcc 60%,transparent 61%),radial-gradient(ellipse 80px 30px at 10% 70%,#ffffffb3 60%,transparent 61%)}
 header{position:sticky;top:0;z-index:5;background:#ffd93b;border-bottom:4px solid #222;padding:12px 16px}
 header h1{margin:0;font-size:19px}header p{margin:4px 0 0;font-size:13px;font-weight:600}
 main{max-width:720px;margin:auto;padding:16px 14px 40px}button{font-family:inherit;cursor:pointer}
@@ -8,11 +8,11 @@ main{max-width:720px;margin:auto;padding:16px 14px 40px}button{font-family:inher
 #modes button.on{background:#ff5a5a;color:#fff}
 .bar{height:16px;background:#fff;border:3px solid #222;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff5a5a,#ff5a5a 10px,#ffd93b 10px,#ffd93b 20px);transition:width .4s}
-#meta{font-size:13px;font-weight:700;margin:8px 2px;color:#123}
+#meta{display:inline-block;font-size:13px;font-weight:700;margin:8px 2px;color:#222;background:#fff;border:2px solid #222;border-radius:999px;padding:3px 12px}
 .card{background:#fff;border:4px solid #222;border-radius:18px;padding:20px 18px;box-shadow:6px 6px 0 #222}
 .card h3{margin:0 0 14px;line-height:1.65;font-size:17px}
-.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border:3px solid #222;border-radius:14px;background:#fff;font-size:15px;line-height:1.6;box-shadow:3px 3px 0 #222}
-.opt.sel{background:#fff3b0}.opt.right{background:#b8f2b8}.opt.wrong{background:#ffc9c9;animation:shake .4s}
+.opt{display:flex;align-items:center;gap:8px;width:100%;color:#222;min-height:52px;text-align:left;margin:10px 0;padding:14px 16px;border:3px solid #222;border-radius:14px;background:#fff;font-size:15px;line-height:1.6;box-shadow:3px 3px 0 #222}
+.opt.sel{background:#fff3b0}.opt.right{background:#b8f2b8;font-weight:700}.opt.missed{background:#fffbe6;border-style:dashed}.opt.wrong{background:#ffc9c9;animation:shake .4s}.opt .mark{margin-left:auto;flex:none}.opt .txt{flex:1}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 .face{font-size:52px;text-align:center;animation:pop .45s;line-height:1.2}
@@ -23,7 +23,7 @@ main{max-width:720px;margin:auto;padding:16px 14px 40px}button{font-family:inher
 #sub{background:#ff5a5a;color:#fff}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tools button{padding:8px 14px;font-size:13.5px}
 .grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .grid button{width:46px;padding:8px 0;border:3px solid #222;border-radius:10px;background:#fff;font-size:13px;font-weight:700}
-.grid button.ok{background:#b8f2b8}.grid button.no{background:#ffc9c9}
+.grid button.ok{background:#b8f2b8}.grid button.no{background:#ffc9c9}.grid button.cur{outline:3px solid #ff5a5a;outline-offset:1px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .confetti span{position:absolute;top:-40px;font-size:26px;animation:fall 1.6s ease-in forwards}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) rotate(-3deg)}}@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}.bounce{animation:bounce .7s ease-in-out 3}.wiggle{animation:wiggle .5s ease-in-out 3}@keyframes fall{to{transform:translateY(110vh) rotate(320deg);opacity:.2}}</style></head><body>
@@ -52,14 +52,14 @@ document.getElementById('meta').textContent=`第 ${S.idx+1} / ${a.length} 题 ·
 document.getElementById('sub').style.display=q.type=='multi'&&!answered?'':'none';
 sel=answered?S.ans[i].split(''):sel;
 let face=answered?`<div class="face"><img src="${correct?OKIMG[i%3]:NOIMG[i%3]}" class="${correct?'bounce':'wiggle'}" style="width:130px;border:3px solid #222;border-radius:18px;box-shadow:4px 4px 0 #222"></div><div class="verdict ${correct?'ok':'no'}">${correct?'答对啦，你真棒！':'哎呀，答错啦～'}</div>`:(S.mode=='mem'?'<div class="face">🧠</div>':'');
-document.getElementById('card').innerHTML=face+`<h3>${q.stem}</h3>`+q.options.map((o,j)=>{let L='ABCD'[j],c='opt';if(sel.includes(L))c+=' sel';if(show&&q.answer.includes(L))c+=' right';if(show&&answered&&sel.includes(L)&&!q.answer.includes(L))c+=' wrong';let mark=show&&q.answer.includes(L)?' ✅':(show&&answered&&sel.includes(L)&&!q.answer.includes(L)?' ❌':'');return `<button class="${c}" onclick="pick('${L}')"><b>${L}.</b> ${o}${mark}</button>`}).join('')+(show?`<div class="exp">📌 正确答案：<b>${q.answer}</b>${answered&&!correct?`（你选了 ${S.ans[i]}）`:''}<br>💡 解析：${q.exp}</div>`:'');
+document.getElementById('card').innerHTML=face+`<h3>${q.stem}</h3>`+q.options.map((o,j)=>{let L='ABCD'[j],c='opt';if(sel.includes(L))c+=' sel';if(show&&q.answer.includes(L))c+=' right';if(show&&answered&&sel.includes(L)&&!q.answer.includes(L))c+=' wrong';let mark='';if(show&&answered&&sel.includes(L)&&q.answer.includes(L))mark='✅';else if(show&&answered&&!sel.includes(L)&&q.answer.includes(L)){mark='⚠️漏选';c=c.replace(' right',' missed')}else if(show&&answered&&sel.includes(L)&&!q.answer.includes(L))mark='❌';else if(show&&!answered&&q.answer.includes(L))mark='✅';return `<button class="${c}" onclick="pick('${L}')"><b>${L}.</b><span class="txt">${o}</span><span class="mark">${mark}</span></button>`}).join('')+(show?`<div class="exp">📌 正确答案：<b>${q.answer}</b>${answered&&!correct?`（你选了 ${S.ans[i]}）`:''}<br>💡 解析：${q.exp}</div>`:'');
 save();if(justAnswered&&correct)confetti();justAnswered=false}
-function setMode(m){S.mode=m;S.idx=0;sel=[];if(m=='random')S.order=Q.map((q,i)=>i).sort(()=>Math.random()-.5);render()}
+function setMode(m){S.mode=m;S.idx=0;sel=[];document.getElementById('grid').innerHTML='';window.scrollTo(0,0);if(m=='random')S.order=Q.map((q,i)=>i).sort(()=>Math.random()-.5);render()}
 function pick(L){let i=cur(),q=Q[i];if(S.ans[i]!==undefined||S.mode=='mem')return;if(q.type=='single'){S.ans[i]=L;sel=[L];justAnswered=true}else{sel=sel.includes(L)?sel.filter(x=>x!=L):[...sel,L].sort()}render()}
 function submitMulti(){let i=cur();if(!sel.length)return alert('先选选项哦 🐣');S.ans[i]=sel.join('');justAnswered=true;render()}
-function move(d){let a=list();S.idx=Math.min(a.length-1,Math.max(0,S.idx+d));sel=[];render()}
+function move(d){let a=list();S.idx=Math.min(a.length-1,Math.max(0,S.idx+d));sel=[];render();window.scrollTo({top:0,behavior:'smooth'})}
 function redo(){delete S.ans[cur()];sel=[];render()}
 function clearAll(){if(confirm('清空全部进度？')){S={mode:'all',idx:0,ans:{},order:null};sel=[];render()}}
-function toggleCard(){let g=document.getElementById('grid');g.innerHTML=g.innerHTML?'':list().map((qi,n)=>`<button class="${S.ans[qi]?(S.ans[qi]==Q[qi].answer?'ok':'no'):''}" onclick="S.idx=${n};sel=[];render()">${n+1}${S.ans[qi]?(S.ans[qi]==Q[qi].answer?'✓':'✗'):''}</button>`).join('')}
+function toggleCard(){let g=document.getElementById('grid');g.innerHTML=g.innerHTML?'':list().map((qi,n)=>`<button class="${S.ans[qi]?(S.ans[qi]==Q[qi].answer?'ok':'no'):''}${n==S.idx?' cur':''}" onclick="S.idx=${n};sel=[];render();window.scrollTo(0,0)">${n+1}${S.ans[qi]?(S.ans[qi]==Q[qi].answer?'✓':'✗'):''}</button>`).join('')}
 render();
 </script></body></html>
